@@ -1,11 +1,11 @@
 .orbit-footer {
   position: relative;
-  height: calc(100svh - var(--header-h));
-  min-height: 620px;
-  padding: clamp(4rem, 10svh, 6rem) max(2rem, calc((100vw - 1320px) / 2));
+  height: auto;
+  min-height: 0;
+  padding: 2.2rem max(2rem, calc((100vw - 1320px) / 2)) clamp(180px, 26vw, 380px);
   overflow: hidden;
   color: var(--ink);
-  background: var(--paper) url('assets/footer-landscape.png') center bottom / 100% 100% no-repeat;
+  background: var(--paper) url('assets/footer-landscape.png') center bottom / 100% clamp(180px, 26vw, 380px) no-repeat;
   border-top: 1px solid var(--line);
   font-family: var(--sans);
 }
@@ -28,8 +28,8 @@
   .orbit-footer__navigation { column-gap: 1.5rem; grid-template-columns: repeat(3, minmax(80px, 1fr)); }
 }
 @media (max-width: 640px) {
-  .orbit-footer { min-height: 680px; padding: 3.5rem 1.25rem 1rem; }
-  .orbit-footer__top { flex-direction: column; gap: 1.8rem; }
+  .orbit-footer { padding: 1.7rem 1.25rem 180px; }
+  .orbit-footer__top { flex-direction: column; gap: 1.4rem; }
   .orbit-footer__tagline { font-size: 2.1rem; }
   .orbit-footer__navigation { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: .8rem; }
   .orbit-footer__column h2 { font-size: .75rem; }

@@ -56,7 +56,7 @@ main { border-inline: 1px solid var(--line-strong); }
 .settlement-heading > p:last-child { font: 1.1rem/1.4 var(--serif); }
 .settlement-sequence h3 { font: 600 1.5rem/1.1 var(--serif); }
 .settlement-sequence p { font: 1rem/1.5 var(--serif); color: var(--ink); }
-.orbit-footer { border: 1px solid var(--ink); border-top: 4px double var(--ink); padding-inline: 2rem; height: calc(100svh - 64px); }
+.orbit-footer { border: 1px solid var(--ink); border-top: 4px double var(--ink); padding-inline: 2rem; }
 .orbit-footer__wordmark { font-family: var(--serif); font-size: 1.8rem; letter-spacing: -.02em; }
 .orbit-footer__tagline { font: 400 clamp(2.3rem, 3.5vw, 3.8rem)/1 var(--serif); letter-spacing: -.045em; }
 .orbit-footer__column a { font-family: var(--serif); font-size: 1rem; }
