@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORBIT — Solana Prediction Markets. More Possibilities.</title>
+  <meta name="description" content="ORBIT explores Solana prediction markets integrated with portfolio-backed lending. Borrow without posting extra collateral. Proposed architecture, illustrative demo.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="visual-update.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="newspaper.css">
+  <link rel="icon" href="assets/logo-green.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="ORBIT home">
+        <img class="brand-logo" src="assets/logo-green.png" alt="" width="44" height="44">
+        <span class="brand-word">ORBIT</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <div class="nav-menu">
+        <a href="#market">Sample Market</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#credit">Credit Demo</a>
+        <a href="#resolution">Resolution</a>
+        </div>
+        <a class="nav-cta" href="#credit">Explore the demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section reveal" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Prediction markets.<br><em>More possibilities.</em></h1>
+          <aside class="hero-stack" aria-label="Technology stack">
+            <div class="stack-ticker-heading"><p>Technology stack</p></div>
+            <div class="stack-ticker" tabindex="0" role="group" aria-label="Solana, Helius, CoinGecko, and Chainlink logos. Focus to pause scrolling."><div class="ticker-track"><div class="ticker-group"><span class="stack-brand"><img src="assets/stack/solana-mark.svg" alt="Solana" width="135" height="32"></span><span class="stack-brand"><img src="assets/stack/helius-mark.svg" alt="Helius" width="152" height="32"></span><span class="stack-brand"><img src="assets/stack/coingecko.ico" alt="CoinGecko" width="32" height="32"></span><span class="stack-brand"><img src="assets/stack/chainlink.svg" alt="Chainlink" width="28" height="32"></span></div><div class="ticker-group ticker-repeat" aria-hidden="true"><span class="stack-brand"><img src="assets/stack/solana-mark.svg" alt="Solana" width="135" height="32"></span><span class="stack-brand"><img src="assets/stack/helius-mark.svg" alt="Helius" width="152" height="32"></span><span class="stack-brand"><img src="assets/stack/coingecko.ico" alt="CoinGecko" width="32" height="32"></span><span class="stack-brand"><img src="assets/stack/chainlink.svg" alt="Chainlink" width="28" height="32"></span></div></div></div>
+          </aside>
+
+        </div>
+        <div class="hero-engraving" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div class="frontpage-summary">
+          <p class="hero-sub">Borrow without posting extra collateral.</p>
+          <p class="lede">ORBIT connects prediction markets, AMM liquidity, and portfolio-backed credit through one native architecture.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#architecture">Review architecture</a>
+            <a class="btn btn-secondary" href="#market">Try the sample market</a>
+          </div>
+    </div>
+
+    <section class="market section reveal" id="market" aria-labelledby="market-title">
+      <div class="section-inner market-grid">
+        <div class="section-intro">
+          <p class="eyebrow">Interactive sample market</p>
+          <h2 class="section-title" id="market-title">A market you can <em>read at a glance.</em></h2>
+          <p class="section-lead">Outcome prices move with conviction. This sample shows how a YES/NO market can express probability while remaining connected to ORBIT's liquidity layer. Values are illustrative.</p>
+          <div class="market-note engraving-small">
+            <svg viewBox="0 0 120 120" aria-hidden="true" class="mini-orbit">
+              <g fill="none" stroke="currentColor" stroke-width="1">
+                <circle cx="60" cy="60" r="46" opacity="0.35"/>
+                <circle cx="60" cy="60" r="30" opacity="0.5"/>
+                <ellipse cx="60" cy="60" rx="52" ry="20" transform="rotate(-20 60 60)" opacity="0.55"/>
+                <circle cx="60" cy="60" r="8" fill="currentColor" stroke="none" class="mini-core"/>
+              </g>
+            </svg>
+            <p><strong>Illustrative market.</strong> No live odds, no execution, no promised returns.</p>
+          </div>
+        </div>
+
+        <div class="market-card engraving-card" aria-label="Sample prediction market demo">
+          <div class="market-top">
+            <p class="market-kicker">Sample market</p>
+            <span class="market-status">Proposed interface</span>
+          </div>
+          <h3 class="market-question">Will Solana prediction market volume set a new quarterly record?</h3>
+          <div class="market-odds" aria-live="polite">
+            <div class="odds-row">
+              <span>YES implied probability</span>
+              <strong id="yes-prob">62%</strong>
+            </div>
+            <div class="odds-bar" role="img" aria-label="YES probability 62 percent, NO probability 38 percent">
+              <div class="odds-fill" id="odds-fill" style="width:62%"></div>
+            </div>
+            <div class="odds-row muted">
+              <span>NO implied probability</span>
+              <strong id="no-prob">38%</strong>
+            </div>
+          </div>
+
+          <figure class="market-chart" aria-label="Illustrative probability history, not live data">
+            <figcaption>Probability trace / illustrative</figcaption>
+            <svg viewBox="0 0 500 100" role="img" aria-label="An illustrative price trace fluctuating around 62 percent">
+              <defs><pattern id="chart-grid" width="25" height="20" patternUnits="userSpaceOnUse"><path d="M25 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width=".7"/></pattern></defs>
+              <rect width="500" height="100" fill="url(#chart-grid)"/>
+              <path d="M0 75L18 68 38 73 55 48 76 55 94 36 115 49 136 30 155 45 177 51 195 31 215 40 237 23 258 35 278 18 296 30 320 25 340 44 360 31 380 41 402 25 422 31 443 13 462 28 481 18 500 22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="500" cy="22" r="3" fill="currentColor"/>
+            </svg>
+          </figure>
+          <div class="choice-group" role="group" aria-label="Choose a sample position">
+            <button class="choice-btn is-active" type="button" data-choice="yes" aria-pressed="true">
+              <span class="choice-side">YES</span>
+              <span class="choice-price" id="yes-price">62¢</span>
+              <span class="choice-hint">Illustrative price</span>
+            </button>
+            <button class="choice-btn" type="button" data-choice="no" aria-pressed="false">
+              <span class="choice-side">NO</span>
+              <span class="choice-price" id="no-price">38¢</span>
+              <span class="choice-hint">Illustrative price</span>
+            </button>
+          </div>
+
+          <dl class="market-readout">
+            <div>
+              <dt>Selected position</dt>
+              <dd id="selected-position">YES</dd>
+            </div>
+            <div>
+              <dt>Payout if correct, on 100 units</dt>
+              <dd id="illustrative-payout">161 units</dd>
+            </div>
+            <div>
+              <dt>What changes</dt>
+              <dd id="market-change">Select a side to compare its payout if correct. Prices stay fixed in this example.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture section reveal" id="architecture" aria-labelledby="arch-title"><div class="section-inner"><div class="arch-header"><p class="eyebrow">Inside the protocol · PM AMM · central liquidity pool</p><h2 class="section-title" id="arch-title">The architecture,<br>layer by layer.</h2><p class="section-lead">Markets, portfolio-backed credit, and risk management connect through one prediction-market AMM.</p></div><div class="protocol-stack"><figure class="stack-drawing"><svg viewBox="0 0 600 850" role="img" aria-labelledby="stack-title stack-desc"><title id="stack-title">ORBIT proposed protocol layers</title><desc id="stack-desc">An exploded stack of five connected layers: outcome markets, portfolio credit, the central PM AMM, risk and liquidation, and Solana settlement. This is a conceptual system view.</desc><defs><pattern id="stack-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".17" stroke-width=".5"/></pattern></defs><g class="protocol-plate"><path d="M90 685L300 790L510 685V696L300 801L90 696Z" fill="#e5e6d7" stroke="currentColor" stroke-width="1"/><path d="M300 580L510 685L300 790L90 685Z" fill="#fbf7ee" stroke="currentColor" stroke-width="1.3"/><g transform="matrix(1 .5 -1 .5 300 685)"><rect x="-90" y="-90" width="180" height="180" fill="url(#stack-grid)" stroke="currentColor" stroke-opacity=".3"/><rect x="-66" y="-66" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="-26" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="54" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="-66" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="-26" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="54" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="14" y="-66" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="14" y="-26" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="14" y="14" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="14" y="54" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="-66" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="-26" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="54" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="54" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/></g></g><g class="protocol-plate"><path d="M90 550L300 655L510 550V561L300 666L90 561Z" fill="#e5e6d7" stroke="currentColor" stroke-width="1"/><path d="M300 445L510 550L300 655L90 550Z" fill="#fbf7ee" stroke="currentColor" stroke-width="1.3"/><g transform="matrix(1 .5 -1 .5 300 550)"><rect x="-90" y="-90" width="180" height="180" fill="url(#stack-grid)" stroke="currentColor" stroke-opacity=".3"/><rect x="-66" y="-66" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="-26" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="54" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="-66" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="-26" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="14" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="54" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="14" y="-66" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="14" y="-26" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="14" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="14" y="54" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="-66" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="54" y="-26" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="54" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/></g></g><g class="protocol-plate"><path d="M90 415L300 520L510 415V426L300 531L90 426Z" fill="#e5e6d7" stroke="currentColor" stroke-width="1"/><path d="M300 310L510 415L300 520L90 415Z" fill="#f1d49a" stroke="currentColor" stroke-width="1.3"/><g transform="matrix(1 .5 -1 .5 300 415)"><rect x="-90" y="-90" width="180" height="180" fill="url(#stack-grid)" stroke="currentColor" stroke-opacity=".3"/><circle r="55" fill="none" stroke="#d35e36" stroke-width="2"/><circle r="40" fill="none" stroke="#d35e36"/><path d="M-70 0H70M0-70V70" stroke="#d35e36"/></g></g><g class="protocol-plate"><path d="M90 280L300 385L510 280V291L300 396L90 291Z" fill="#e5e6d7" stroke="currentColor" stroke-width="1"/><path d="M300 175L510 280L300 385L90 280Z" fill="#fbf7ee" stroke="currentColor" stroke-width="1.3"/><g transform="matrix(1 .5 -1 .5 300 280)"><rect x="-90" y="-90" width="180" height="180" fill="url(#stack-grid)" stroke="currentColor" stroke-opacity=".3"/><rect x="-66" y="-66" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="-26" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="54" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="-66" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="-26" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="54" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="14" y="-66" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="14" y="-26" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="14" y="14" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="14" y="54" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="-66" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="-26" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="54" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="54" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/></g></g><g class="protocol-plate"><path d="M90 145L300 250L510 145V156L300 261L90 156Z" fill="#e5e6d7" stroke="currentColor" stroke-width="1"/><path d="M300 40L510 145L300 250L90 145Z" fill="#fbf7ee" stroke="currentColor" stroke-width="1.3"/><g transform="matrix(1 .5 -1 .5 300 145)"><rect x="-90" y="-90" width="180" height="180" fill="url(#stack-grid)" stroke="currentColor" stroke-opacity=".3"/><rect x="-66" y="-66" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="-26" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-66" y="54" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="-66" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="-26" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="14" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="-26" y="54" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="14" y="-66" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="14" y="-26" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="14" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="14" y="54" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="-66" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/><rect x="54" y="-26" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="14" width="12" height="12" fill="#fbf7ee" stroke="currentColor" stroke-width=".7"/><rect x="54" y="54" width="12" height="12" fill="#416b66" stroke="currentColor" stroke-width=".7"/></g></g></svg><figcaption>Proposed architecture · conceptual layers</figcaption></figure><div class="stack-notes"><article class="stack-note stack-note-0"><h3>Outcome markets</h3><p>YES and NO positions turn beliefs into tradable prices.</p></article><article class="stack-note stack-note-1"><h3>Portfolio-backed credit</h3><p>Eligible holdings support borrowing without posting extra collateral.</p></article><article class="stack-note stack-note-2"><h3>PM AMM</h3><p>The shared liquidity pool prices positions and provides the proposed liquidation venue.</p></article><article class="stack-note stack-note-3"><h3>Risk & liquidation</h3><p>Portfolio value and debt determine loan health. Threshold breaches trigger the proposed liquidation path.</p></article><article class="stack-note stack-note-4"><h3>Solana settlement</h3><p>Resolved outcomes update positions, balances, and portfolio state on Solana.</p></article></div></div></div></section>
+
+    <section class="credit section reveal" id="credit" aria-labelledby="credit-title">
+      <div class="section-inner credit-grid">
+        <div class="credit-copy">
+          <p class="eyebrow">Portfolio-backed loan demo</p>
+          <h2 class="section-title" id="credit-title">Your portfolio.<br><em>More room to move.</em></h2>
+          <p class="section-lead">Borrow against eligible holdings without posting extra collateral. Adjust the example to see how a change in portfolio value affects loan health.</p>
+
+          <div class="assumptions">
+            <p class="assumptions-title">Example parameters</p>
+            <ul>
+              <li>Eligible holdings value: user-controlled input.</li>
+              <li>Illustrative borrow limit: 50% of portfolio value.</li>
+              <li>Illustrative liquidation threshold: 80% debt-to-stressed-value.</li>
+              <li>Illustrative liquidation execution haircut: 5%; fees and interest excluded.</li>
+              <li>No extra collateral required; exact eligibility, LTV, and thresholds remain unspecified.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="demo-card" aria-label="Portfolio-backed lending illustrative demo">
+          <div class="demo-controls">
+            <div class="control">
+              <div class="control-head">
+                <label for="portfolio-value">Portfolio value</label>
+                <output id="portfolio-value-out" for="portfolio-value">10,000 units</output>
+              </div>
+              <input id="portfolio-value" type="range" min="2000" max="20000" step="250" value="10000">
+            </div>
+            <div class="control">
+              <div class="control-head">
+                <label for="borrow-amount">Borrow amount</label>
+                <output id="borrow-amount-out" for="borrow-amount">3,000 units</output>
+              </div>
+              <input id="borrow-amount" type="range" min="0" max="10000" step="100" value="3000">
+            </div>
+            <div class="control">
+              <div class="control-head">
+                <label for="stress">Portfolio price decline</label>
+                <output id="stress-out" for="stress">15%</output>
+              </div>
+              <input id="stress" type="range" min="0" max="60" step="1" value="15">
+            </div>
+          </div>
+
+          <div class="demo-readout" aria-live="polite">
+            <div class="readout-status" id="loan-status" data-state="healthy">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div>
+                <p class="status-label" id="status-label">Healthy</p>
+                <p class="status-detail" id="status-detail">Borrow amount is within the illustrative limit.</p>
+              </div>
+            </div>
+            <dl class="readout-grid">
+              <div>
+                <dt>Stressed portfolio value</dt>
+                <dd id="stressed-value">8,500 units</dd>
+              </div>
+              <div>
+                <dt>Illustrative borrow limit</dt>
+                <dd id="borrow-limit">5,000 units</dd>
+              </div>
+              <div>
+                <dt>Debt / stressed value</dt>
+                <dd id="debt-ratio">35.3%</dd>
+              </div>
+              <div>
+                <dt>Illustrative liquidation path</dt>
+                <dd id="liquidation-path">No liquidation triggered</dd>
+              </div>
+            </dl>
+            <p class="demo-risk" id="demo-risk">Automatic liquidation through the native PM AMM is intended to reduce loss. It cannot guarantee zero loss because liquidity, slippage, or oracle delays/gaps may affect execution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="resolution section reveal" id="resolution" aria-labelledby="resolution-title"><div class="section-inner"><div class="settlement-heading"><p class="eyebrow">Resolution</p><h2 class="section-title" id="resolution-title">An outcome settles.<br>The portfolio follows.</h2><p>Resolution connects the market result to position values and loan health.</p></div><ol class="settlement-sequence"><li><span>Outcome confirmed</span><h3>The market reaches a result.</h3><p>A resolution process determines the final outcome. Oracle design remains to be specified.</p></li><li><span>Positions settled</span><h3>Balances reflect the outcome.</h3><p>Positions settle against the confirmed result, updating their value in the portfolio.</p></li><li><span>Risk recalculated</span><h3>Loan health is reassessed.</h3><p>The system checks debt against portfolio value and routes eligible liquidations through the PM AMM when required.</p></li></ol><p class="settlement-note">Proposed system. Liquidation recovery depends on liquidity, execution, and timely prices.</p></div></section>
+
+  </main>
+
+  <footer class="orbit-footer" id="footer" aria-label="ORBIT footer">
+    <div class="orbit-footer__top">
+      <div class="orbit-footer__identity">
+        <a class="orbit-footer__wordmark" href="#top" aria-label="ORBIT home"><img class="footer-logo" src="assets/logo-green.png" alt="" width="48" height="48">ORBIT</a>
+        <p class="orbit-footer__tagline">Trade the outcome.<br>Unlock your portfolio.</p>
+      </div>
+      <nav class="orbit-footer__navigation" aria-label="Footer">
+        <div class="orbit-footer__column"><h2>Company</h2>
+          <a href="#footer" data-placeholder>About</a>
+          <a href="#footer" data-placeholder>Blog</a>
+          <a href="#footer" data-placeholder>Careers</a>
+          <a href="#footer" data-placeholder>Legal</a>
+        </div>
+        <div class="orbit-footer__column"><h2>Product</h2>
+          <a href="#footer" data-placeholder>Web Terminal</a>
+          <a href="#footer" data-placeholder>Docs</a>
+        </div>
+        <div class="orbit-footer__column"><h2>Social</h2>
+          <a href="#footer" data-placeholder aria-label="X"><span aria-hidden="true">𝕏</span></a>
+          <a href="#footer" data-placeholder aria-label="Telegram"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 3.2 18.2 20c-.25 1.2-.9 1.5-1.9.9l-5-3.7-2.4 2.3c-.26.27-.48.5-1 .5l.36-5.1L17.5 6.5c.4-.36-.1-.56-.63-.2L5.45 13.5.52 12c-1.07-.33-1.1-1.07.22-1.58L20 3c.9-.33 1.7.2 1.5.2Z"/></svg></a>
+        </div>
+        <p class="footer-link-status" role="status" aria-live="polite"></p>
+      </nav>
+    </div>
+  </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
