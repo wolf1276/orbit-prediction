@@ -1,2 +1,7 @@
-# User palette update — supersedes original cobalt palette
-Use #2A4343 deep teal for ink and dark panels, #416B66 secondary teal, #646756 olive, #F1D49A warm yellow, #D35E36 burnt orange accent, #C0C29D pale sage. Preserve original reference composition, engraving, editorial typography and whitespace. Use a pale neutral paper derived from warm yellow, teal engraving, orange AMM heart and active interactions. Text contrast must be accessible. Apply this palette throughout implementation and PLAN.md.
+# Current user palette
+
+- Burgundy: #81021F — headlines, logo, accents and controls.
+- Deep navy: #1E1A2D — text and border ink.
+- Warm gold: #E3BD8D — page background.
+
+Illustrations receive a navy/gold duotone treatment in CSS; originals remain intact. Technology brand logos retain their original colors. This supersedes the previous green palette.

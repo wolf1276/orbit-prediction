@@ -1,5 +1,5 @@
 /* The whole page is a contemporary broadsheet, using the established ORBIT ink. */
-:root { --serif: 'Bodoni MT', 'Didot', 'Times New Roman', serif; --paper: #f7f3e5; --ink: #2A4343; --max: 1280px; }
+:root { --serif: 'Bodoni MT', 'Didot', 'Times New Roman', serif; --paper: #E3BD8D; --ink: #1E1A2D; --max: 1280px; }
 body { background: var(--paper); padding: 0; }
 .site-header, main, .orbit-footer { max-width: none; margin-inline: 0; background-color: var(--paper); }
 main { border-inline: 1px solid var(--line-strong); }
@@ -168,7 +168,7 @@ body::before, body::after {
   top: 0;
   bottom: 0;
   width: 1px;
-  background: rgba(42, 67, 67, .45);
+  background: rgba(30,26,45,.45);
   pointer-events: none;
   z-index: 110;
 }
@@ -243,3 +243,13 @@ body::after { right: var(--page-rail); }
  .protocol-steps h3 br { display: none; }
  .protocol-steps li > p:last-child { font-size: .95rem; }
 }
+
+/* Burgundy, midnight navy, and warm gold from the supplied palette. */
+.palette-filters { position: absolute; pointer-events: none; }
+.hero-engraving { filter: url(#print-palette); }
+.brand-logo, .footer-logo { filter: url(#brand-palette); mix-blend-mode: normal; }
+.footer-art { position: absolute; inset: 0; background: inherit; filter: url(#print-palette); pointer-events: none; z-index: 0; }
+.orbit-footer::before { z-index: 1; }
+.orbit-footer__top { z-index: 2; }
+.hero h1, .section-title, .architecture .section-title, .credit .section-title, .resolution .section-title, .orbit-footer__tagline { color: var(--ink-soft); }
+.hero-engraving { mix-blend-mode: normal; }

@@ -42,7 +42,7 @@ assert.ok(html.includes('cannot guarantee zero loss'), 'missing liquidation risk
 assert.ok(!/live metrics|audited|guaranteed returns|loan approvals/i.test(html.replace('no loan approvals', '').replace('no guaranteed outcomes', '')), 'contains forbidden claims');
 
 // Palette
-for (const color of ['#2A4343', '#416B66', '#646756', '#F1D49A', '#D35E36', '#C0C29D']) {
+for (const color of ['#81021F', '#1E1A2D', '#E3BD8D']) {
   assert.ok(css.includes(color), `missing palette color ${color}`);
 }
 

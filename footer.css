@@ -36,5 +36,5 @@
 }
 
 @media (max-width:640px) {
-  .orbit-footer::before { content: ''; position: absolute; inset: 0; background: rgba(247,243,229,.58); pointer-events: none; }
+  .orbit-footer::before { content: ''; position: absolute; inset: 0; background: rgba(227,189,141,.58); pointer-events: none; }
 }
