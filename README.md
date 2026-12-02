@@ -29,7 +29,7 @@ No dependencies or build step required.
 
 - Editorial hero: “Prediction markets. More possibilities.” with “Borrow without posting extra collateral.”
 - Interactive YES/NO sample market with illustrative prices and payout.
-- Static exploded five-layer protocol illustration with all explanations visible.
+- Whitepaper-led “The Protocol” section covering performance screening, borrower consent, lender review, escrow recovery paths, and a binding risk/capital approval gate.
 - Portfolio-backed loan demo with portfolio value, borrow amount, and market stress controls.
 - Scroll reveal for every section.
 - Transparent technology-logo ticker with hover/focus pause and reduced-motion support.

@@ -58,3 +58,5 @@ Latest user revision supersedes interactive architecture: static five-layer expl
 
 ## Newspaper edition
 Latest visual direction applies to the entire landing page: bounded broadsheet on paper, green serif headlines, edition line, engraved feature banner, double rules, column dividers, print captions, compact tabular demos, annotated architecture plate and editorial footer. Existing interactions and static architecture behavior preserved. Newspaper overrides live in newspaper.css.
+
+Latest content revision: removed the exploded architecture and replaced it with The Protocol, grounded in AQRA-Whitepaper-Final.pdf Sections III and VI–IX. Navigation and CTA anchors now target #protocol. The section separates performance screening from credit validation, outlines consent and lender review, documents three recovery paths, and identifies Arc Testnet/local evidence limits. Other illustrative loan controls remain unchanged.

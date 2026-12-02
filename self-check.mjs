@@ -23,11 +23,11 @@ for (const text of [
   'Prediction markets.<br><em>More possibilities.</em>',
   'Borrow without posting extra collateral.',
   'id="market"',
-  'id="architecture"',
+  'id="protocol"',
   'id="credit"',
   'id="resolution"',
   'Interactive sample market',
-  'PM AMM · central liquidity pool',
+  'The Protocol',
   'Portfolio-backed loan demo',
   'Resolution',
 ]) assert.ok(html.includes(text), `missing html text: ${text}`);
@@ -68,7 +68,8 @@ for (const id of ['yes-prob', 'no-prob', 'portfolio-value', 'borrow-amount', 'st
 assert.ok(js.includes('IntersectionObserver'), 'missing IntersectionObserver reveal');
 assert.ok(js.includes('setMarket'), 'missing market interaction');
 assert.ok(js.includes('updateLoanDemo'), 'missing loan demo');
-assert.ok(html.includes('protocol-stack') && !html.includes('data-detail='), 'architecture must be a static layer view');
+assert.ok(html.includes('protocol-steps') && !html.includes('protocol-stack'), 'protocol must replace the old architecture');
+for (const text of ['Borrower', 'Bond only', 'Complete pair', 'Directional shares', 'Pooled approval remains closed', 'Arc Testnet']) assert.ok(html.toLowerCase().includes(text.toLowerCase()), `missing protocol content: ${text}`);
 
 // CTAs/anchors
 const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);

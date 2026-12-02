@@ -21,3 +21,5 @@ Latest revision checks: seven interactive field paths, keyboard selection, press
 Static architecture revision: five visible layers, zero architecture controls, lending stress behavior, JavaScript syntax and smoke checks, no browser errors or overflow at 390/768/1024/1440/1920px verified.
 
 Newspaper restyle: smoke checks and browser verification at 390/768/1024/1440/1920px passed without overflow or JavaScript errors; mobile navigation and market selection verified.
+
+Protocol replacement: extracted the supplied six-page AQRA PDF and visually checked page 2 recovery table/eligibility/funding details. Verified three process steps and three recovery paths, absence of the old architecture, valid anchors, no JS errors, and no overflow at 390/768/1440/1920px.
