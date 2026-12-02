@@ -121,8 +121,8 @@
   align-content: space-between;
   gap: 32px;
   padding: 24px var(--endcap-gutter) 10px;
-  background: var(--accent);
-  color: var(--bg);
+  background: var(--panel);
+  color: var(--ink);
 }
 
 .footer-endcap .footer-tagline {
