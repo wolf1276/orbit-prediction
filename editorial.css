@@ -84,7 +84,7 @@
 .protocol-panels li:focus-visible { outline-offset: -4px; }
 
 @media (min-width: 901px) {
-  .protocol-panels li { min-height: 280px; padding-block: clamp(28px, 3vw, 48px); }
+  .protocol-panels li { min-height: 373px; justify-content: center; padding-block: clamp(28px, 3vw, 48px); }
 }
 
 #faq { padding-bottom: 0; border-bottom: 0; }
