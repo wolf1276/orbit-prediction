@@ -3,6 +3,7 @@
   --nav-ink: #17171b;
   --nav-ease: cubic-bezier(.22, 1, .36, 1);
   --nav-gap: 12px;
+  --nav-height-base: 96px;
   z-index: 22;
   background: var(--bg);
 }
@@ -11,7 +12,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  height: 50px;
+  height: var(--nav-height-base);
   gap: 12px;
 }
 
@@ -148,7 +149,7 @@
     grid-template-columns: minmax(0, 1fr) var(--preview-size);
     align-items: center;
     width: min(var(--panel-width), calc(100vw - 2 * var(--rail)));
-    max-height: calc(100dvh - 76px);
+    max-height: calc(100dvh - var(--nav-height-base) - 26px);
     overflow: auto;
     scrollbar-width: thin;
     padding: 10px;
@@ -192,10 +193,11 @@
 }
 
 @media (max-width: 760px) {
+  .landing .site-header { --nav-height-base: 76px; }
   .landing .nav { display: flex; gap: 8px; }
   .landing .nav-toggle { margin-inline-start: auto; }
   .landing .nav-links {
-    max-height: calc(100dvh - 51px);
+    max-height: calc(100dvh - var(--nav-height-base) - 1px);
     overflow: auto;
     padding: 12px;
     gap: 4px;
