@@ -212,3 +212,8 @@ body::after { right: var(--page-rail); }
  .js .stack-brand { width: auto; padding: .6rem .3rem; }
  .stack-brand .stack-wordmark { width: min(100%, 120px); }
 }
+/* Reduce the opening artwork height while retaining the complete scene. */
+@media (min-width:801px) {
+ .hero-grid { height: auto; min-height: 0; grid-template-rows: auto auto; }
+ .hero-engraving { height: clamp(300px, 60svh, 600px); background-size: 100% 100%; background-position: center; }
+}
