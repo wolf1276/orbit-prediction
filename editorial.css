@@ -203,3 +203,30 @@
     justify-self: start;
   }
 }
+
+.protocol-art {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 72%), rgb(0 0 0 / 72%)), var(--protocol-image, url('assets/screen-eligibility.webp')) center 35% / cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .45s ease;
+}
+.sign-and-fund-art {
+  --protocol-image: url('assets/sign-and-fund.webp');
+}
+.define-recovery-art {
+  --protocol-image: url('assets/define-recovery.webp');
+}
+.protocol-panels li:is(:hover, :focus-visible) .protocol-art {
+  opacity: 1;
+  transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .protocol-art {
+    transition: none;
+  }
+  .protocol-panels li:is(:hover, :focus-visible) .protocol-art {
+    transform: none;
+  }
+}
