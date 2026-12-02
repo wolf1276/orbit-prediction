@@ -122,6 +122,10 @@
     if (!nav.contains(event.target)) setMobileMenu(false);
   });
 
+  window.addEventListener('scroll', () => {
+    if (active >= 0 && header.getBoundingClientRect().bottom <= 0) setMobileMenu(false);
+  }, { passive: true });
+
   header.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       if (active >= 0) {
