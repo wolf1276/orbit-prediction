@@ -18,17 +18,17 @@
 .section-intro .section-lead, .credit-copy .section-lead { font-size: 1rem; line-height: 1.65; }
 .architecture-chapter h3 { font-weight: 600; letter-spacing: -.05em; }
 .market-question { font-weight: 600; letter-spacing: -.04em; }
-.market, .credit { background-color: var(--paper); background-image: linear-gradient(rgba(30,26,45,.035) 1px, transparent 1px), linear-gradient(90deg,rgba(30,26,45,.035) 1px, transparent 1px); background-size: 36px 36px; }
+.market, .credit { background-color: var(--paper); background-image: linear-gradient(rgba(246,218,157,.035) 1px, transparent 1px), linear-gradient(90deg,rgba(246,218,157,.035) 1px, transparent 1px); background-size: 36px 36px; }
 .engraving-card { background-color: var(--paper); }
 .market-chart { margin: 1.5rem 0; padding: .7rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .market-chart figcaption { font: .65rem monospace; letter-spacing: .06em; margin-bottom: .8rem; text-transform: uppercase; }
 .market-chart svg { width: 100%; color: var(--ink-soft); }
 .diagram-svg text { font-family: monospace; letter-spacing: .4px; }
-.arch-node.is-active circle { fill: rgba(242,216,181,.35); }
+.arch-node.is-active circle { fill: rgba(246,218,157,.35); }
 @media (max-width:760px) {
  .hero { min-height: 780px; height: calc(100svh - 76px); padding: 5rem 1.5rem; }
  .hero-engraving { inset: .6rem; background-size: auto 100%; opacity: .6; }
- .hero-copy { background: rgba(227,189,141,.9); padding: 1.4rem .35rem; }
+ .hero-copy { background: rgba(192,48,30,.9); padding: 1.4rem .35rem; }
  .hero h1 { font-size: clamp(2.7rem, 11vw, 4.8rem); letter-spacing: -.065em; }
  .hero .hero-sub { font-size: 1.15rem; }
  .hero .lede { font-size: .8rem; }

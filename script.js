@@ -3,12 +3,51 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('[data-placeholder]').forEach(link => {
-    link.addEventListener('click', event => {
-      event.preventDefault();
-      document.querySelector('.footer-link-status').textContent = `${link.getAttribute('aria-label') || link.textContent.trim()} — coming soon.`;
-    });
-  });
+  const endcap = document.querySelector('.footer-endcap');
+  if (endcap) {
+    const spacer = document.querySelector('.footer-spacer');
+    const foreground = document.querySelector('.landing-foreground');
+    const backToTop = endcap.querySelector('.footer-back-to-top');
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const clamp = value => Math.min(1, Math.max(0, value));
+    let frame = 0;
+
+    function updateReveal() {
+      frame = 0;
+      const height = spacer.offsetHeight;
+      const seam = spacer.getBoundingClientRect().top;
+      const progress = height ? clamp((window.innerHeight - seam) / height) : 1;
+      const opening = clamp((progress - 0.38) / (0.97 - 0.38));
+      const easedOpening = opening * opening * (3 - 2 * opening);
+      endcap.style.setProperty('--footer-opening', easedOpening);
+
+      // Leave an active keyboard target available if the reader scrolls away.
+      endcap.inert = !!height && seam >= window.innerHeight && !endcap.contains(document.activeElement);
+      backToTop.inert = !!height && seam > backToTop.getBoundingClientRect().top - 6
+        && document.activeElement !== backToTop;
+    }
+
+    function queueReveal() {
+      if (!frame) frame = window.requestAnimationFrame(updateReveal);
+    }
+
+    function fitReveal() {
+      document.body.classList.toggle('has-footer-reveal', motion.matches);
+      if (endcap.offsetHeight > spacer.offsetHeight) {
+        document.body.classList.remove('has-footer-reveal');
+      }
+      updateReveal();
+    }
+
+    fitReveal();
+    document.fonts.ready.then(fitReveal);
+    new ResizeObserver(queueReveal).observe(foreground);
+    window.addEventListener('scroll', queueReveal, { passive: true });
+    window.addEventListener('resize', fitReveal);
+    window.addEventListener('pageshow', fitReveal);
+    motion.addEventListener('change', fitReveal);
+    backToTop.addEventListener('focusout', queueReveal);
+  }
 
   // Mobile nav
   const toggle = document.querySelector('.nav-toggle');
@@ -33,73 +72,6 @@
       }
     });
   }
-
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    reveals.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.01, rootMargin: '0px 0px -6% 0px' });
-    reveals.forEach((el) => observer.observe(el));
-  }
-
-  // Zoomable tap/click for touch/keyboard parity
-  document.querySelectorAll('.zoomable').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      if (e.target.closest('button,a,input,label,[role=button]')) return;
-      el.classList.toggle('is-zoomed');
-    });
-    el.addEventListener('keydown', (e) => {
-      if (e.target !== el) return;
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        el.classList.toggle('is-zoomed');
-      }
-    });
-  });
-
-  // Sample market
-  const choices = document.querySelectorAll('.choice-btn');
-  const yesProb = document.getElementById('yes-prob');
-  const noProb = document.getElementById('no-prob');
-  const oddsFill = document.getElementById('odds-fill');
-  const yesPrice = document.getElementById('yes-price');
-  const noPrice = document.getElementById('no-price');
-  const selectedPosition = document.getElementById('selected-position');
-  const illustrativePayout = document.getElementById('illustrative-payout');
-  const marketChange = document.getElementById('market-change');
-
-  const marketState = {
-    yes: { prob: 62, payout: '161 units', change: 'YES costs 62¢. If correct, each share settles at 1 unit; otherwise it settles at zero.' },
-    no: { prob: 38, payout: '263 units', change: 'NO costs 38¢. If correct, each share settles at 1 unit; otherwise it settles at zero.' }
-  };
-
-  function setMarket(choice) {
-    const state = marketState[choice];
-    const yes = 62;
-    const no = 38;
-    if (yesProb) yesProb.textContent = yes + '%';
-    if (noProb) noProb.textContent = no + '%';
-    if (oddsFill) oddsFill.style.width = yes + '%';
-    if (yesPrice) yesPrice.textContent = yes + '¢';
-    if (noPrice) noPrice.textContent = no + '¢';
-    if (selectedPosition) selectedPosition.textContent = choice.toUpperCase();
-    if (illustrativePayout) illustrativePayout.textContent = state.payout;
-    if (marketChange) marketChange.textContent = state.change;
-    choices.forEach((btn) => {
-      const active = btn.dataset.choice === choice;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
-  }
-  choices.forEach((btn) => btn.addEventListener('click', () => setMarket(btn.dataset.choice)));
 
   // Portfolio-backed loan demo
   const portfolio = document.getElementById('portfolio-value');
@@ -144,26 +116,57 @@
 
     if (ratio >= 80) {
       state = 'risk';
-      label = 'At liquidation threshold';
+      label = 'Liquidation';
       detail = 'Stressed debt ratio has reached the illustrative 80% threshold. Automated PM AMM liquidation is intended to reduce loss.';
       const repay = Math.min(b, stressed * 0.95);
       path = `Illustrative AMM liquidation targets ~${fmt(repay)} toward debt`;
     } else if (ratio >= 65) {
       state = 'warn';
-      label = 'Monitor closely';
+      label = 'Monitor';
       detail = 'Health is narrowing under stress. Additional market stress could move the position toward liquidation.';
       path = 'No liquidation triggered; risk monitoring active';
     }
 
-    if (loanStatus) loanStatus.dataset.state = state;
+    if (loanStatus) {
+      if (loanStatus.dataset.state !== state && !reduceMotion) {
+        loanStatus.animate([{opacity: .45}, {opacity: 1}], {duration: 250});
+      }
+      loanStatus.dataset.state = state;
+      document.getElementById('status-icon').textContent = {healthy: '✓', warn: '△', risk: '!'}[state];
+      document.getElementById('gauge-marker').style.left = Math.min(ratio / 125 * 100, 100) + '%';
+    }
     if (statusLabel) statusLabel.textContent = label;
     if (statusDetail) statusDetail.textContent = detail;
     if (liquidationPath) liquidationPath.textContent = path;
   }
 
   [portfolio, borrow, stress].forEach((el) => {
-    if (el) el.addEventListener('input', updateLoanDemo);
+    if (el) el.addEventListener('input', () => {
+      document.querySelectorAll('[data-preset]').forEach(button => button.setAttribute('aria-pressed', 'false'));
+      updateLoanDemo();
+    });
   });
   updateLoanDemo();
-  setMarket('yes');
+
+  document.querySelectorAll('[data-preset]').forEach(button => {
+    button.addEventListener('click', () => {
+      const preset = button.dataset.preset;
+      portfolio.value = '10000';
+      borrow.value = preset === 'liquidation' ? '5000' : '3000';
+      stress.value = ['drawdown', 'liquidation'].includes(preset) ? '60' : '15';
+      document.querySelectorAll('[data-preset]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.preset === (preset === 'reset' ? 'baseline' : preset))));
+      updateLoanDemo();
+    });
+  });
+  const replay = document.querySelector('.replay');
+  if (replay) replay.addEventListener('click', () => {
+    if (reduceMotion) return;
+    document.querySelectorAll('.resolution-steps li').forEach((step, index) => {
+      step.getAnimations().forEach(animation => animation.cancel());
+      step.animate([{opacity: .35, transform: 'translateY(8px)'}, {opacity: 1, transform: 'translateY(0)'}], {duration: 300, delay: index * 300, fill: 'backwards'});
+    });
+    const connector = document.querySelector('.connector path');
+    connector.getAnimations().forEach(animation => animation.cancel());
+    connector.animate([{strokeDashoffset: 200}, {strokeDashoffset: 0}], {duration: 900});
+  });
 })();

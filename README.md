@@ -1,58 +1,34 @@
-# ORBIT Landing Page
+# ORBIT landing page
 
-Buildless landing page for **ORBIT** — Solana prediction markets with portfolio-backed lending.
+Buildless HTML/CSS/JavaScript prototype for a proposed prediction-market protocol with portfolio-backed credit.
 
-## Concept
+## Run and check
 
-ORBIT is presented as a **proposed architecture** where prediction markets, AMM liquidity, portfolio valuation, risk monitoring, and settlement share one native system. The lending model shown is **portfolio-backed**: borrowers do not need to post extra collateral, but loans are backed by existing holdings and carry liquidation risk.
-
-## Run locally
-
-No dependencies or build step required.
-
-1. Open `index.html` directly in a browser, or serve the folder locally:
-   ```bash
-   python3 -m http.server 8000
-   ```
-2. Visit `http://localhost:8000`.
-
-## Files
-
-- `index.html` — semantic page structure, content, original SVG illustrations.
-- `styles.css` — palette, typography, layout, responsive behavior, focus/reduced-motion styles.
-- `script.js` — progressive enhancement: mobile nav, scroll reveal, sample market, portfolio-backed loan demo.
-- `PLAN.md` — implementation plan and acceptance checklist.
-- `self-check.mjs` — Node assert smoke checks.
-- `PALETTE.md` / `PRODUCT.md` — user-provided requirements.
-
-## Features
-
-- Editorial hero: “Prediction markets. More possibilities.” with “Borrow without posting extra collateral.”
-- Interactive YES/NO sample market with illustrative prices and payout.
-- Whitepaper-led “The Protocol” section covering performance screening, borrower consent, lender review, escrow recovery paths, and a binding risk/capital approval gate.
-- Portfolio-backed loan demo with portfolio value, borrow amount, and market stress controls.
-- Scroll reveal for every section.
-- Transparent technology-logo ticker with hover/focus pause and reduced-motion support.
-- Responsive layout, visible focus, reduced-motion support, progressive enhancement.
-
-## Checks
-
-Run the self-check:
-
-```bash
+```sh
+python3 -m http.server 8000
 node self-check.mjs
+node --check script.js
 ```
 
-The check verifies required files, key sections/IDs, palette/product language, accessibility hooks, CTA targets, and interactive controls.
+No package manager, build step, lint configuration, or runtime dependencies.
 
-## Content notes
+- `index.html`: dark editorial landing, static credit illustration, resolution replay, FAQ.
+- `demo.html`: separate interactive simulator. No sliders or simulator logic run on the landing.
+- `editorial.css`: active design system, responsive layouts, local fonts, focus and reduced-motion support.
+- `script.js`: mobile navigation, existing simulator formulas, scenario presets, resolution replay.
+- `self-check.mjs`: local links, simulator isolation, exact formula regressions, dynamic borrowing clamp, accessibility hooks.
+- `PRODUCT.md`: source product constraints; preserves the portfolio-backed lending boundary.
 
-- **Proposed architecture**: labels and flows are conceptual unless specified.
-- **Illustrative values**: demo numbers, limits, thresholds, and payouts are illustrative.
-- **No extra collateral**: borrowers do not post extra collateral in this concept; lending is portfolio-backed, not unsecured.
-- **Risk**: automatic liquidation through the native PM AMM is intended to reduce loss, but cannot guarantee zero loss due to liquidity, slippage, or oracle delays/gaps.
-- **Unspecified**: exact eligibility, LTV, thresholds, oracle design, funding, repayment, and default mechanics remain to be specified.
-- No fake metrics, no live data, no wallet/loan execution.
+Existing `styles.css`, `visual-update.css`, `footer.css`, and `newspaper.css` remain in the repo as prior work but are no longer loaded. Pre-redesign page/script/check copies were saved under `/tmp/orbit-before-redesign` during this session.
 
-## Visual assets
-`assets/logo.png` and `assets/halftone-clouds.png` are user-supplied. Hero engraving and footer landscape were generated for this landing page. `newspaper.css` contains the newspaper layout and latest visual refinements; `footer.css` styles the scenic footer.
+## Product boundaries
+
+Solana is the product direction; Arc Testnet/local prototype evidence is separate. Stack logos identify exploratory technology, not verified integrations or endorsements. Exact eligible assets, production LTV, oracle design, repayment validation, and committed capital remain unspecified.
+
+The demo limits initial debt to 50% of the initial eligible portfolio, uses an illustrative 80% debt/stressed-value liquidation threshold, and a 5% execution haircut. Fees and interest are excluded. Presets: Baseline (10,000 / 3,000 / 15%), Drawdown (10,000 / 3,000 / 60%), Liquidation (10,000 / 5,000 / 60%). Reset restores Baseline.
+
+Existing holdings back the debt. No extra collateral does not mean unsecured lending. Liquidation cannot guarantee zero loss because liquidity, slippage, and oracle delays or gaps affect execution. No wallet, transactions, live quotes, fundraising claims, or fabricated testimonials.
+
+## Assets
+
+ORBIT logo and existing engraving retained. Original SVG line art; no Kimia imagery, copy, code, logos, or claims reused. Local Poppins 300/400/500 and Geist Mono fonts include licenses in `assets/fonts`. Existing stack asset sources are documented in `assets/stack/SOURCES.md`.

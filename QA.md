@@ -1,25 +1,18 @@
-# Landing page verification
+# Redesign verification — 2026-12-02
 
-Passed `node self-check.mjs` and Playwright browser checks on 2026-12-02.
+- Implemented in the existing buildless repo; no deploy, commit, or dependency additions.
+- Landing contains zero range inputs; working simulator moved to `demo.html` per the latest user instruction.
+- `node self-check.mjs`: PASS. Checks local links, duplicate IDs, four FAQ rows, simulator isolation, palette/accessibility hooks, exact 35.3 / 75.0 / 125.0 percent examples, dynamic borrowing clamp.
+- `node --check script.js`: PASS. No package.json, build, lint, or other test command exists.
+- Browser checked at 390, 768, 1024, 1440 px: no document horizontal overflow on landing or demo. At 1024, all protocol panels have no internal vertical overflow. Tablet panels/previews stack at 900px and below.
+- Keyboard: menu Enter opens, Escape closes and returns focus; native FAQ summary Enter expands; Replay Enter works; slider ArrowRight updates immediately (15% -> 16%). Visible focus styles defined for all interactive controls.
+- Browser presets: Drawdown -> 75.0%, Liquidation -> 125.0%, Baseline/Reset -> 35.3%. Three native sliders retain 44px minimum touch areas at each viewport.
+- Anchors: protocol and resolution remain below the sticky header. Landing never hides sections with scroll observers, so fast scrolling cannot skip content reveals.
+- Contrast calculation: primary text at least 14.93:1, secondary at least 6.55:1, periwinkle at least 10.79:1 on the three surface colors. Text/icons distinguish loan states.
+- Reduced motion: CSS disables animations/transitions/smooth scrolling; JS media query bypasses state emphasis and resolution animation. Reduced-motion JS branch exercised by self-check. OS preference was not toggled in the browser.
+- No browser console errors observed during landing/demo interactions.
+- Desktop/mobile full-page captures saved in the session workspace `verification/`. Preview server at http://127.0.0.1:8017.
 
-- YES/NO selection retains 62¢/38¢ prices; outcome payout changes correctly.
-- Architecture nodes and native controls reveal details on hover, focus, and activation.
-- Four scroll chapters highlight the sticky PM AMM architecture.
-- Portfolio borrowing stays within the illustrative 50% origination limit.
-- Price decline triggers the illustrative 80% liquidation threshold.
-- Liquidation includes a disclosed 5% execution haircut.
-- Mobile menu opens, closes, and responds to Escape.
-- Navigation and content remain available with JavaScript disabled.
-- No horizontal overflow at 390, 768, and 1440 pixels.
-- Reduced motion and long-section scroll reveals checked.
-- No browser JavaScript errors in tested journeys.
+Remaining limits: native browser touch emulation and physical mobile hardware were not available; no screen-reader session or real financial execution tested. Protocol evidence remains existing source copy, not a fresh protocol audit. Markdown resource links are actual repo documents and render as plain text on the static server.
 
-Browser checks used an existing local Playwright installation; the landing page has no runtime dependencies. This is a frontend concept. Wallets, lending, oracles, liquidation execution, and deployed contracts are not connected or verified.
-
-Latest revision checks: seven interactive field paths, keyboard selection, pressed states, reduced-motion animation, eight dummy footer links, removed old footer and bottom strip, landscape-cover overlay at desktop/mobile, and no horizontal overflow passed browser verification.
-
-Static architecture revision: five visible layers, zero architecture controls, lending stress behavior, JavaScript syntax and smoke checks, no browser errors or overflow at 390/768/1024/1440/1920px verified.
-
-Newspaper restyle: smoke checks and browser verification at 390/768/1024/1440/1920px passed without overflow or JavaScript errors; mobile navigation and market selection verified.
-
-Protocol replacement: extracted the supplied six-page AQRA PDF and visually checked page 2 recovery table/eligibility/funding details. Verified three process steps and three recovery paths, absence of the old architecture, valid anchors, no JS errors, and no overflow at 390/768/1440/1920px.
+Prior uncommitted CSS files and product source preserved. Prior HTML/script/check backed up at `/tmp/orbit-before-redesign`; backups are temporary and not versioned.

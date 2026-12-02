@@ -1,0 +1,7 @@
+# Latest clarified lending mechanism — supersedes earlier collateral-free assumptions
+User clarified lending is secured by existing portfolio and holdings. Borrowers need not post EXTRA collateral. This is portfolio-backed lending, not unsecured lending.
+Preferred headline: Prediction markets. More possibilities. Support line prominently: Borrow without posting extra collateral.
+Mechanism: eligible portfolio/holdings valued -> portfolio-backed borrowing limit -> health monitoring -> automated liquidation through the native prediction market AMM near risk threshold -> proceeds repay debt. AMM at heart of entire architecture.
+Use no additional collateral language; NEVER unsecured or collateral-free unqualified. Borrowing power, health threshold and any interest/example assumptions clearly illustrative. No invented implemented oracle/keeper integrations, audited status or live metrics.
+Automatic liquidation is intended to reduce loss, cannot guarantee zero loss due to liquidity, slippage, oracle delays/gaps. Say this succinctly in risk note. Exact eligible assets, LTV and thresholds unspecified, mark demo parameters illustrative.
+Build interactive portfolio value + borrow amount + market price stress demo showing healthy/at liquidation threshold and illustrative liquidation proceeds/debt (can use simple assumptions explained). Do not execute any real wallet/loan/transaction. Architecture sections show portfolio valuation, risk engine, PM AMM liquidation, settlement; scroll narrative and detail zoom.

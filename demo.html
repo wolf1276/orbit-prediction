@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ORBIT — Trade the outcome.</title><meta name="description" content="Explore ORBIT, a proposed prediction-market protocol with portfolio-backed credit. Illustrative prototype."><link rel="stylesheet" href="editorial.css"><link rel="icon" href="assets/logo-green.png"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header" id="top"><nav class="nav" aria-label="Primary"><a class="brand" href="index.html" aria-label="ORBIT home"><img src="assets/logo-green.png" width="36" height="36" alt="">ORBIT</a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">Menu +</button><div class="nav-links" id="nav-links"><a href="index.html#protocol">Protocol</a><a href="demo.html">Credit Demo</a><a href="index.html#resolution">Resolution</a></div><a class="button nav-cta" href="demo.html">Run the demo ↗</a></nav></header><main id="main" class="inner demo-page"><p class="eyebrow">Interactive illustration / No transactions</p><h1>Test the pressure.<br>Understand the exposure.</h1><p class="demo-intro">Adjust eligible holdings, debt, and a price decline to see how loan health changes. This is a simulation, not a loan offer.</p><div class="demo-card" aria-label="Portfolio-backed lending illustrative demo">
+          <div class="presets" role="group" aria-label="Example scenarios"><button data-preset="baseline" aria-pressed="true">Baseline</button><button data-preset="drawdown" aria-pressed="false">Drawdown</button><button data-preset="liquidation" aria-pressed="false">Liquidation</button><button data-preset="reset">Reset ↺</button></div><div class="demo-controls">
+            <div class="control">
+              <div class="control-head">
+                <label for="portfolio-value">Portfolio value</label>
+                <output id="portfolio-value-out" for="portfolio-value">10,000 units</output>
+              </div>
+              <input id="portfolio-value" type="range" min="2000" max="20000" step="250" value="10000">
+            </div>
+            <div class="control">
+              <div class="control-head">
+                <label for="borrow-amount">Borrow amount</label>
+                <output id="borrow-amount-out" for="borrow-amount">3,000 units</output>
+              </div>
+              <input id="borrow-amount" type="range" min="0" max="10000" step="100" value="3000">
+            </div>
+            <div class="control">
+              <div class="control-head">
+                <label for="stress">Portfolio price decline</label>
+                <output id="stress-out" for="stress">15%</output>
+              </div>
+              <input id="stress" type="range" min="0" max="60" step="1" value="15">
+            </div>
+          </div>
+
+          <div class="demo-readout" aria-live="polite">
+            <div class="readout-status" id="loan-status" data-state="healthy">
+              <span class="status-dot" id="status-icon" aria-hidden="true">✓</span>
+              <div>
+                <p class="status-label" id="status-label">Healthy</p>
+                <p class="status-detail" id="status-detail">Borrow amount is within the illustrative limit.</p>
+              </div>
+            </div>
+            <div class="risk-gauge" aria-hidden="true"><i id="gauge-marker"></i><b></b></div><div class="gauge-labels"><span>0%</span><span>80% threshold</span><span>125%</span></div><dl class="readout-grid">
+              <div>
+                <dt>Stressed portfolio value</dt>
+                <dd id="stressed-value">8,500 units</dd>
+              </div>
+              <div>
+                <dt>Illustrative borrow limit</dt>
+                <dd id="borrow-limit">5,000 units</dd>
+              </div>
+              <div>
+                <dt>Debt / stressed value</dt>
+                <dd id="debt-ratio">35.3%</dd>
+              </div>
+              <div>
+                <dt>Illustrative liquidation path</dt>
+                <dd id="liquidation-path">No liquidation triggered</dd>
+              </div>
+            </dl>
+            <p class="demo-risk" id="demo-risk">Automatic liquidation through the native PM AMM is intended to reduce loss. It cannot guarantee zero loss because liquidity, slippage, or oracle delays/gaps may affect execution.</p>
+          </div>
+        </div><details class="assumptions"><summary>Example assumptions & limits</summary><p>Borrow limit: 50% of initial portfolio value. Liquidation threshold: 80% debt / stressed portfolio value. Execution haircut: 5%. Fees and interest excluded. Exact eligible assets and production terms remain unspecified. Existing holdings back the debt; no extra collateral does not mean unsecured lending.</p></details></main><footer class="footer"><div><a class="brand" href="#top">ORBIT ↗</a><p class="footer-tagline">Trade the outcome.<br>Unlock your portfolio.</p></div><nav aria-label="Footer"><div><span class="eyebrow">Product</span><a href="index.html#protocol">Protocol</a><a href="demo.html">Credit demo ↗</a><a href="index.html#resolution">Resolution</a></div><div><span class="eyebrow">Resources</span><a href="resources/prototype.txt">Prototype notes ↗</a><a href="resources/lending-model.txt">Lending model ↗</a></div></nav><p class="footer-note">© 2026 ORBIT <span>Proposed architecture · No live transactions</span></p></footer><script src="script.js"></script></body></html>

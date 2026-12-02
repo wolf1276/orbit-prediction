@@ -1,7 +1,7 @@
 # Current user palette
 
-- Burgundy: #81021F — headlines, logo, accents and controls.
-- Deep navy: #1E1A2D — text and border ink.
-- Warm gold: #E3BD8D — page background.
+- Burnt orange: #C0301E — main page background and illustration highlights.
+- Cream: #F6DA9D — text, headings, logos, and rules.
+- Black: #000000 — engraving shadows, selected outcomes, and control accents.
 
-Illustrations receive a navy/gold duotone treatment in CSS; originals remain intact. Technology brand logos retain their original colors. This supersedes the previous green palette.
+Engravings use black/orange duotone. Original artwork and technology brand logos remain intact.
