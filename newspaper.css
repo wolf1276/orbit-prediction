@@ -148,7 +148,7 @@ main { border-inline: 1px solid var(--line-strong); }
 .arch-header, .credit-copy, .settlement-heading { border-bottom: 1px solid var(--ink); padding-bottom: 1.5rem; }
 .stack-note { border-bottom: 1px solid var(--line-strong); padding-bottom: .8rem; }
 .demo-controls .control + .control { border-top: 1px solid var(--line-strong); padding-top: 1.2rem; }
-.orbit-footer__column { border-left: 1px solid var(--line-strong); padding-left: 1rem; }
+.orbit-footer__column { padding-left: 1rem; }
 @media (min-width:801px) {
  .frontpage-summary > * { position: relative; }
 }
