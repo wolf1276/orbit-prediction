@@ -26,14 +26,6 @@
   height: 24px;
 }
 
-.landing .nav-cta {
-  justify-self: end;
-  min-height: 34px;
-  padding: 4px 13px;
-  border-radius: 100px;
-  font-size: 12px;
-}
-
 .landing .nav-links {
   margin: 0;
   gap: 4px;
@@ -175,24 +167,23 @@
   .nav-preview {
     position: relative;
     aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: 14px;
-    background: #29282e;
   }
 
-  .nav-preview > * {
+  .nav-preview > img {
     position: absolute;
-    inset: 0;
+    inset-block: 0;
+    inset-inline-end: 0;
     display: block;
-    width: 100%;
+    width: auto;
     height: 100%;
-    object-fit: cover;
+    max-width: 100%;
+    border-radius: 14px;
+    object-fit: contain;
     opacity: 0;
     transition: opacity 140ms ease;
   }
 
   .nav-preview > .is-current { opacity: 1; }
-  .nav-preview-black { background: #000; }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -202,7 +193,7 @@
 
 @media (max-width: 760px) {
   .landing .nav { display: flex; gap: 8px; }
-  .landing .nav-cta { min-height: 34px; }
+  .landing .nav-toggle { margin-inline-start: auto; }
   .landing .nav-links {
     max-height: calc(100dvh - 51px);
     overflow: auto;

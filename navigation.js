@@ -4,7 +4,6 @@
   const menu = header.querySelector('.nav-links');
   const toggle = header.querySelector('.nav-toggle');
   const shell = header.querySelector('.nav-shell');
-  const cta = header.querySelector('.nav-cta');
   const triggers = [...menu.querySelectorAll('.nav-trigger')];
   const panels = triggers.map(trigger => document.getElementById(trigger.getAttribute('aria-controls')));
   const desktop = matchMedia('(min-width: 761px)');
@@ -52,8 +51,8 @@
   }
 
   function showPreview(panel, index) {
-    panel.querySelectorAll('.nav-preview > *').forEach((preview, position) => {
-      preview.classList.toggle('is-current', index === position);
+    panel.querySelectorAll('.nav-preview img').forEach((image, position) => {
+      image.classList.toggle('is-current', index === position);
     });
   }
 
@@ -109,11 +108,9 @@
   menu.addEventListener('pointerleave', event => {
     if (desktop.matches && hover.matches && event.pointerType === 'mouse') scheduleExit();
   });
-  for (const link of [header.querySelector('.brand'), cta]) {
-    link.addEventListener('pointerenter', event => {
-      if (desktop.matches && hover.matches && event.pointerType === 'mouse') scheduleExit();
-    });
-  }
+  header.querySelector('.brand').addEventListener('pointerenter', event => {
+    if (desktop.matches && hover.matches && event.pointerType === 'mouse') scheduleExit();
+  });
 
   document.addEventListener('focusin', event => {
     // Keep a sibling trigger in place between pointerdown and click on mobile.
@@ -148,8 +145,8 @@
     if (event.shiftKey && target === links[0]) next = triggers[active];
     if (event.shiftKey && target === triggers[active]) select(-1);
     if (!event.shiftKey && target === links.at(-1)) {
-      next = triggers[active + 1] ?? cta;
-      select(-1);
+      next = triggers[active + 1];
+      if (next) select(-1);
     }
     if (next) {
       event.preventDefault();

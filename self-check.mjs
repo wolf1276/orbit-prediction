@@ -21,7 +21,10 @@ const disclosures = [...html.matchAll(/class="nav-trigger"[^>]*aria-expanded="fa
 assert.deepEqual(disclosures.map(([, id]) => id), ['nav-protocol', 'nav-product', 'nav-resources']);
 for (const [, id] of disclosures) assert.ok(html.includes(`id="${id}" inert`), `closed disclosure must be inert: ${id}`);
 assert.equal((html.match(/class="nav-shell"/g) || []).length, 1);
-assert.ok(html.includes('class="nav-preview-black is-current"'));
+const previewPaths = [...html.matchAll(/src="(assets\/nav\/[^"]+\.webp)"/g)].map(([, path]) => path);
+assert.equal(previewPaths.length, 7);
+assert.equal(new Set(previewPaths).size, 7);
+for (const path of previewPaths) assert.ok(fs.existsSync(new URL(path, import.meta.url)), `missing preview: ${path}`);
 const elements = new Map();
 for(const [,id] of demo.matchAll(/id="([^"]+)"/g)) elements.set(id,{value:'',max:'',textContent:'',dataset:{state:'healthy'},style:{},addEventListener(){}});
 elements.get('portfolio-value').value='10000';elements.get('borrow-amount').value='3000';elements.get('stress').value='15';
