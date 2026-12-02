@@ -52,7 +52,7 @@
   // Mobile nav
   const toggle = document.querySelector('.nav-toggle');
   const navLinks = document.getElementById('nav-links');
-  if (toggle && navLinks) {
+  if (toggle && navLinks && !navLinks.querySelector('.nav-trigger')) {
     const closeNav = () => {
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Open navigation menu');

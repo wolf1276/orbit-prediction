@@ -1,5 +1,48 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>history.scrollRestoration = 'manual';</script><title>ORBIT — Trade the outcome.</title><meta name="description" content="Explore ORBIT, a proposed prediction-market protocol with portfolio-backed credit. Illustrative prototype."><link rel="stylesheet" href="editorial.css"><link rel="icon" href="assets/logo-green.png"></head><body class="landing">
-<div class="landing-foreground" id="top" tabindex="-1"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><nav class="nav" aria-label="Primary"><a class="brand" href="index.html" aria-label="ORBIT home"><img src="assets/logo-green.png" width="36" height="36" alt="">ORBIT</a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">Menu +</button><div class="nav-links" id="nav-links"><a href="index.html#protocol">Protocol</a><a href="demo.html">Credit Demo</a><a href="index.html#resolution">Resolution</a></div><a class="button nav-cta" href="demo.html">Run the demo ↗</a></nav></header><main id="main"><section class="hero" aria-labelledby="hero-title"><img class="hero-art" src="assets/hero-predict-1672.webp" srcset="assets/hero-predict-480.webp 480w, assets/hero-predict-960.webp 960w, assets/hero-predict-1280.webp 1280w, assets/hero-predict-1672.webp 1672w" sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1870px) 89.4vw, 1672px" width="1672" height="941" alt="PREDICT in bold letters filled with black-and-white waves breaking against rocks." fetchpriority="high"><div class="hero-row inner"><h1 id="hero-title">Trade the outcome.<br>Unlock your portfolio.</h1><aside class="ecosystem" aria-labelledby="ecosystem-title">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>history.scrollRestoration = 'manual';</script><title>ORBIT — Trade the outcome.</title><meta name="description" content="Explore ORBIT, a proposed prediction-market protocol with portfolio-backed credit. Illustrative prototype."><link rel="stylesheet" href="editorial.css"><link rel="stylesheet" href="navigation.css"><link rel="icon" href="assets/logo-green.png"></head><body class="landing">
+<div class="landing-foreground" id="top" tabindex="-1"><a class="skip-link" href="#main">Skip to content</a><header class="site-header">
+  <div class="nav-backdrop" aria-hidden="true"></div>
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html" aria-label="ORBIT home"><img src="assets/logo-green.png" width="24" height="24" alt="">ORBIT</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">Menu +</button>
+    <div class="nav-links" id="nav-links">
+      <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-protocol">Protocol <span aria-hidden="true">+</span></button>
+      <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-product">Product <span aria-hidden="true">+</span></button>
+      <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-resources">Resources <span aria-hidden="true">+</span></button>
+      <div class="nav-shell">
+        <div class="nav-panel nav-panel-wide" id="nav-protocol" inert>
+          <div class="nav-panel-links">
+            <a href="#protocol" data-preview="0">How it works</a>
+            <a href="#credit" data-preview="1">Portfolio credit</a>
+            <a href="#resolution" data-preview="2">Resolution</a>
+            <a href="#faq" data-preview="0">FAQ</a>
+          </div>
+          <div class="nav-preview" aria-hidden="true">
+            <img class="is-current" src="assets/hero-horses.webp" alt="">
+            <img src="assets/hero-predict-480.webp" alt="">
+            <img src="assets/hero-race-car.webp" alt="">
+          </div>
+        </div>
+        <div class="nav-panel nav-panel-compact" id="nav-product" inert>
+          <div class="nav-panel-links">
+            <a href="demo.html"><span class="nav-link-caption">Credit simulator</span>Launch app</a>
+          </div>
+          <div class="nav-preview" aria-hidden="true"><img class="is-current" src="assets/hero-horses.webp" alt=""></div>
+        </div>
+        <div class="nav-panel nav-panel-medium" id="nav-resources" inert>
+          <div class="nav-panel-links">
+            <a href="resources/aqra-white-paper.pdf" data-preview="0">White paper<span class="nav-link-caption">AQRA research · PDF</span></a>
+            <a href="resources/lending-model.txt" data-preview="1">Docs</a>
+          </div>
+          <div class="nav-preview" aria-hidden="true">
+            <span class="nav-preview-black is-current"></span>
+            <img src="assets/hero-race-car.webp" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="button nav-cta" href="demo.html">Run the demo ↗</a>
+  </nav>
+</header><main id="main"><section class="hero" aria-labelledby="hero-title"><img class="hero-art" src="assets/hero-predict-1672.webp" srcset="assets/hero-predict-480.webp 480w, assets/hero-predict-960.webp 960w, assets/hero-predict-1280.webp 1280w, assets/hero-predict-1672.webp 1672w" sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1870px) 89.4vw, 1672px" width="1672" height="941" alt="PREDICT in bold letters filled with black-and-white waves breaking against rocks." fetchpriority="high"><div class="hero-row inner"><h1 id="hero-title">Trade the outcome.<br>Unlock your portfolio.</h1><aside class="ecosystem" aria-labelledby="ecosystem-title">
   <p id="ecosystem-title">Ecosystem &amp; Stack</p>
   <div class="logos" tabindex="0" role="group" aria-label="Technology logos. Focus to pause scrolling.">
     <div class="ticker-track">
@@ -41,4 +84,4 @@
     </svg>
   </div>
 </section>
-<script src="script.js"></script></body></html>
+<script src="script.js"></script><script src="navigation.js"></script></body></html>

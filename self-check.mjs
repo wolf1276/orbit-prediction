@@ -17,6 +17,11 @@ for (const page of [html,demo]) {
     if(anchor) assert.ok(target.includes(`id="${anchor}"`),`missing ${href}`);
   }
 }
+const disclosures = [...html.matchAll(/class="nav-trigger"[^>]*aria-expanded="false" aria-controls="([^"]+)"/g)];
+assert.deepEqual(disclosures.map(([, id]) => id), ['nav-protocol', 'nav-product', 'nav-resources']);
+for (const [, id] of disclosures) assert.ok(html.includes(`id="${id}" inert`), `closed disclosure must be inert: ${id}`);
+assert.equal((html.match(/class="nav-shell"/g) || []).length, 1);
+assert.ok(html.includes('class="nav-preview-black is-current"'));
 const elements = new Map();
 for(const [,id] of demo.matchAll(/id="([^"]+)"/g)) elements.set(id,{value:'',max:'',textContent:'',dataset:{state:'healthy'},style:{},addEventListener(){}});
 elements.get('portfolio-value').value='10000';elements.get('borrow-amount').value='3000';elements.get('stress').value='15';
@@ -29,4 +34,4 @@ for(const [debt,decline,ratio,state] of [[3000,15,'35.3%','healthy'],[3000,60,'7
 }
 elements.get('portfolio-value').value='2000';context.updateLoanDemo();assert.equal(elements.get('borrow-amount').max,'1000');assert.equal(elements.get('borrow-amount').value,'1000');
 assert.ok(css.includes('prefers-reduced-motion'));assert.ok(css.includes(':focus-visible'));
-console.log('PASS: local links, FAQ, simulator isolation, palette, 3 regression examples, dynamic borrow clamp, accessibility hooks');
+console.log('PASS: local links, FAQ, simulator isolation, palette, 3 regression examples, dynamic borrow clamp, accessibility hooks, navigation disclosures');
