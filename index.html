@@ -141,27 +141,13 @@
 
     <section class="protocol-section section reveal" id="protocol" aria-labelledby="protocol-title">
       <div class="section-inner">
-        <header class="protocol-heading">
-          <div><p class="eyebrow">Performance-informed lending</p><h2 class="section-title" id="protocol-title">The Protocol</h2></div>
-          <p class="protocol-intro">A trading record starts the conversation. Verifiable evidence, lender review, and escrow define the loan. The AQRA whitepaper provides the research basis for this proposed lending model.</p>
-        </header>
+        <header class="protocol-heading"><div><p class="eyebrow">The lending model</p><h2 class="section-title" id="protocol-title">The Protocol</h2></div><p class="protocol-intro">Trading history. Signed evidence. Defined recovery.</p></header>
         <ol class="protocol-steps">
-          <li><p class="protocol-step-label">Establish eligibility</p><h3>Consistency before credit.</h3><p>The pilot screens three completed UTC months for activity, repeated profitability, realized P&amp;L efficiency, and drawdown. A favorable history is a screening signal, not proof of repayment capacity.</p></li>
-          <li><p class="protocol-step-label">Share signed evidence</p><h3>The borrower stays in control.</h3><p>A wallet-signed request binds the trading addresses, evidence report, cutoff date, principal, fixed amount due, and term. Sharing the report requires borrower consent.</p></li>
-          <li><p class="protocol-step-label">Review and fund</p><h3>A separate lender decides.</h3><p>The lender checks the report, request terms, and escrow before funding. Borrower and lender sign separately; passing the screen does not automatically release a loan.</p></li>
+          <li><h3>Prove consistency.</h3><p class="protocol-step-label">Performance screening</p><p>Three months of activity, profitability, efficiency, and drawdown inform eligibility. Past profits do not prove repayment capacity.</p></li>
+          <li><h3>Consent before capital.</h3><p class="protocol-step-label">Signed evidence &amp; funding</p><p>The borrower signs the evidence and terms. A separate lender checks the report and escrow before funding. Eligibility is not automatic approval.</p></li>
+          <li><h3>Recovery, defined.</h3><p class="protocol-step-label">Escrow &amp; risk controls</p><p>Bond only, complete pair, or directional shares with a prefunded bid determine recovery. The engine stresses defaults and capital. Pooled approval remains closed pending repayment validation and committed capital.</p></li>
         </ol>
-        <div class="protocol-recovery">
-          <div class="recovery-paths">
-            <p class="eyebrow">Escrow &amp; recovery</p><h3>Recovery follows the pledge.</h3>
-            <table><caption>Recovery paths described in the AQRA prototype</caption><thead><tr><th scope="col">Loan structure</th><th scope="col">Recovery mechanism</th></tr></thead><tbody>
-              <tr><th scope="row">Bond only</th><td>The available USDC bond is transferred. Any uncovered debt remains a loss exposure.</td></tr>
-              <tr><th scope="row">Complete pair</th><td>Matched YES/NO shares merge into USDC to repay debt; surplus returns to the borrower.</td></tr>
-              <tr><th scope="row">Directional shares</th><td>A bond and prefunded cash bid support repayment. Pledged shares are delivered to the bidder.</td></tr>
-            </tbody></table>
-          </div>
-          <aside class="protocol-risk" aria-labelledby="protocol-risk-title"><p class="eyebrow">The credit gate</p><h3 id="protocol-risk-title">Model the loss.<br>Gate the capital.</h3><p>The risk engine stresses bond recovery, correlated defaults, expected shortfall, and capital needs under explicit assumptions.</p><p>Pooled approval remains closed until mature repayment data, calibrated default estimates, out-of-time validation, and committed loss-absorbing capital are available.</p><p class="protocol-evidence">The paper reports Arc Testnet and local evidence. It does not establish production lending or validated repayment predictions.</p></aside>
-        </div>
-        <p class="protocol-source">Research basis: AQRA whitepaper, Sections III and VI–IX. Trading P&amp;L is not a repayment probability or a lender return.</p>
+        <p class="protocol-source">Based on the AQRA whitepaper. Arc Testnet/local prototype evidence; trading P&amp;L is not a repayment forecast or lender return.</p>
       </div>
     </section>
 
