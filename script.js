@@ -17,8 +17,7 @@
       const height = spacer.offsetHeight;
       const seam = spacer.getBoundingClientRect().top;
       const progress = height ? clamp((window.innerHeight - seam) / height) : 1;
-      const opening = clamp((progress - 0.38) / (0.97 - 0.38));
-      const easedOpening = opening * opening * (3 - 2 * opening);
+      const easedOpening = progress * progress * (3 - 2 * progress);
       endcap.style.setProperty('--footer-opening', easedOpening);
 
       // Leave an active keyboard target available if the reader scrolls away.
@@ -33,9 +32,7 @@
 
     function fitReveal() {
       document.body.classList.toggle('has-footer-reveal', motion.matches);
-      if (endcap.offsetHeight > spacer.offsetHeight) {
-        document.body.classList.remove('has-footer-reveal');
-      }
+      spacer.style.height = motion.matches ? `${endcap.offsetHeight}px` : '';
       updateReveal();
     }
 

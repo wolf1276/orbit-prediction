@@ -41,16 +41,39 @@
   padding-inline: clamp(12px, 2vw, 32px);
 }
 
+.hero-art-frame {
+  max-width: 1672px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-bottom: 1px solid var(--frame-rule);
+}
+
 .landing .hero-art {
   display: block;
   width: 100%;
-  max-width: 1672px;
   height: auto;
   aspect-ratio: 1672 / 690;
   object-fit: cover;
   object-position: center 57%;
-  border-bottom: 1px solid var(--frame-rule);
-  margin-inline: auto;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-art-frame {
+      view-timeline-name: --hero-art;
+    }
+
+    .landing .hero-art {
+      animation: hero-art-zoom 1ms linear both;
+      animation-timeline: --hero-art;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes hero-art-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
 }
 
 .landing main .inner {
@@ -117,19 +140,10 @@
   position: relative;
   z-index: 0;
   display: grid;
-  align-content: space-between;
-  gap: 32px;
+  align-content: end;
   padding: 24px var(--endcap-gutter) 10px;
   background: var(--panel);
   color: var(--ink);
-}
-
-.footer-endcap .footer-tagline {
-  margin: 0;
-  color: inherit;
-  font-size: clamp(23px, 5.1vw, 88px);
-  line-height: 1.05;
-  letter-spacing: -.045em;
 }
 
 .footer-endcap-lockup {
@@ -159,21 +173,21 @@
 @media (prefers-reduced-motion: no-preference) {
   .has-footer-reveal .footer-spacer {
     display: block;
-    height: var(--endcap-height);
   }
 
   .has-footer-reveal .footer-endcap {
     position: fixed;
     inset: auto 0 0;
-    min-height: var(--endcap-height);
   }
 
   .has-footer-reveal #footer-letter-clip rect {
     width: calc(616px * var(--footer-opening, 1));
+    transition: width 180ms ease-out;
   }
 
   .has-footer-reveal .footer-wordmark-arrow {
     transform: translateX(calc(-632px * (1 - var(--footer-opening, 1))));
+    transition: transform 180ms ease-out;
   }
 }
 
@@ -183,9 +197,6 @@
     --endcap-gutter: var(--content-gutter);
   }
 
-  .footer-endcap .footer-tagline {
-    font-size: clamp(23px, 7.4vw, 56px);
-  }
 }
 
 @media (min-width: 761px) and (min-aspect-ratio: 2/1) {
@@ -195,12 +206,7 @@
 }
 
 @media (min-width: 761px) and (min-height: 360px) and (prefers-reduced-motion: no-preference) {
-  .has-footer-reveal .footer-endcap .footer-tagline {
-    font-size: clamp(23px, min(5.1vw, 8svh), 88px);
-  }
-
   .has-footer-reveal .footer-wordmark {
-    /* Reserve room for both tagline lines, the link, and the panel spacing. */
     width: min(100%, calc((var(--endcap-height) - 16.8svh - 104px) / .174));
     justify-self: start;
   }
