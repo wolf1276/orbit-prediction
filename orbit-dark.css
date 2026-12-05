@@ -183,6 +183,12 @@ h1,h2,h3,h4,p{margin:0}
 .footer-cols a:hover{color:#fff}
 .footer-note{padding-top:18px;padding-bottom:28px;border-top:1px solid var(--line)}
 
+/* scroll reveal: elements slide up into place as they enter the viewport (class added by JS) */
+.reveal{opacity:0;transform:translate3d(0,36px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
+.reveal.reveal-left{transform:translate3d(-40px,24px,0)}
+.reveal.reveal-right{transform:translate3d(40px,24px,0)}
+.reveal.is-in{opacity:1;transform:none}
+
 /* responsive */
 @media (max-width:860px){
   .split{grid-template-columns:1fr}
@@ -203,5 +209,6 @@ h1,h2,h3,h4,p{margin:0}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .marquee-track{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
   .marquee-group[aria-hidden]{display:none}
 }

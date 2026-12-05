@@ -193,6 +193,33 @@ if (ditherEl) mountDither(ditherEl, {
     l.classList.toggle('is-open', !open);
   });
   l.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { t.setAttribute('aria-expanded', 'false'); l.classList.remove('is-open'); }));
+
+  // Scroll reveal: slide sections up as they enter the viewport.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const groups = [
+    ['.logos-head .eyebrow, .marquee', ''],
+    ['.section .eyebrow, .section h2, .lede', 'reveal-left'],
+    ['.numbered li', 'reveal-right'],
+    ['.cards .card', ''],
+    ['.faq-list details', 'reveal-right'],
+    ['.cta .hero-actions', ''],
+    ['.footer-inner > div, .footer-cols > div', '']
+  ];
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-in');
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+  groups.forEach(([sel, dir]) => {
+    document.querySelectorAll(sel).forEach(el => {
+      // stagger siblings that share a parent
+      const sibs = [...el.parentElement.children].filter(c => c.matches(sel));
+      el.style.setProperty('--i', sibs.indexOf(el));
+      el.classList.add('reveal');
+      if (dir) el.classList.add(dir);
+      io.observe(el);
+    });
+  });
 })();
 </script>
 </body>
